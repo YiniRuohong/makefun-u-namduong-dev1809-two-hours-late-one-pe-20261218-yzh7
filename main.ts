@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { describeEntry } from "./describe.ts";
 import { formatCount, formatPath, tag } from "./log.ts";
 import { EXCUSE } from "./sentence.ts";
 
@@ -34,6 +35,8 @@ function main(): void {
 
   const problem = validateEntry(MESSAGE);
   if (problem !== null) throw new Error(problem);
+
+  for (const line of describeEntry(MESSAGE)) console.log(line);
 
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, MESSAGE, "utf8");
