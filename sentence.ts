@@ -1,4 +1,4 @@
 // The entry itself: the excuse text sent to the boss, under 25 words.
 
 export const EXCUSE =
-  "Boss, my alarm quit at six. My bed offered me a promotion to stay; I accepted until 9:45. ETA twenty, coffee's on me.";
+  "Boss, my alarm clock retired overnight with zero notice, so I woke at 9:47. Firing it retroactively. ETA twenty, coffee's on me.";

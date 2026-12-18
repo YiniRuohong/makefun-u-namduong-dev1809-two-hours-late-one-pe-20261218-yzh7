@@ -6,6 +6,8 @@ import { pathToFileURL } from "node:url";
 
 import { EXCUSE } from "./sentence.ts";
 
+const MESSAGE = EXCUSE;
+
 export function validateEntry(text: string): string | null {
   if (text.length < 1 || text.length > 199) {
     return `length must be 1-199 characters, got ${text.length}`;
@@ -16,15 +18,25 @@ export function validateEntry(text: string): string | null {
   return null;
 }
 
+function assertSentence(text: string): void {
+  const clean = text === text.trimEnd();
+  const sized = text.length >= 1 && text.length <= 199;
+  if (!clean || !sized) {
+    throw new Error("sentence must be 1-199 characters with no trailing whitespace");
+  }
+}
+
 function main(): void {
   const target = process.env.MAKEFUN_OUTPUT || "/output/entry.txt";
 
-  const problem = validateEntry(EXCUSE);
+  assertSentence(MESSAGE);
+
+  const problem = validateEntry(MESSAGE);
   if (problem !== null) throw new Error(problem);
 
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, EXCUSE, "utf8");
-  console.log(`message length: ${EXCUSE.length} characters`);
+  writeFileSync(target, MESSAGE, "utf8");
+  console.log(`message length: ${MESSAGE.length} characters`);
 }
 
 const direct =
