@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { formatCount, formatPath, tag } from "./log.ts";
 import { EXCUSE } from "./sentence.ts";
 
 const MESSAGE = EXCUSE;
@@ -36,7 +37,8 @@ function main(): void {
 
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, MESSAGE, "utf8");
-  console.log(`message length: ${MESSAGE.length} characters`);
+  console.log(`message length: ${formatCount(MESSAGE.length)} characters`);
+  console.error(`${tag("output")} ${formatPath(target)}`);
 }
 
 const direct =
